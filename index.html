@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南京→宿迁旅行地图</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+:root {
+  --bg: #ffffff; --text: #1d1d1f; --text2: #86868b;
+  --red: #ff3b30; --blue: #007aff; --orange: #ff9500;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro", sans-serif; background: #f5f5f7; color: var(--text); }
+#map { width: 100%; height: 45vh; }
+.container { max-width: 680px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 24px; margin-bottom: 16px; }
+.section { margin-bottom: 24px; }
+.section h2 { font-size: 14px; color: var(--text2); text-transform: uppercase; margin-bottom: 12px; }
+.card { background: var(--bg); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.card .name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.card .desc { font-size: 14px; color: var(--text2); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-right: 6px; }
+.badge.food { background: rgba(255,59,48,.1); color: var(--red); }
+.badge.spot { background: rgba(0,122,255,.1); color: var(--blue); }
+.badge.camp { background: rgba(255,149,0,.1); color: var(--orange); }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="container">
+<h1>🚗 南京→宿迁 2天1夜</h1>
+
+<div class="section">
+<h2>🍜 美食推荐（小红书）</h2>
+<div class="card"><span class="badge food">美食</span><div class="name">黄狗猪头肉(运河路店)</div><div class="desc">宿迁老字号，红烧肉一绝</div></div>
+<div class="card"><span class="badge food">美食</span><div class="name">乾隆贡酥</div><div class="desc">皂河镇，传统糕点</div></div>
+</div>
+
+<div class="section">
+<h2>🏞️ 景点推荐</h2>
+<div class="card"><span class="badge spot">景点</span><div class="name">项王故里</div><div class="desc">西楚霸王故居，宿迁必打卡</div></div>
+<div class="card"><span class="badge spot">景点</span><div class="name">骆马湖国家级旅游度假区</div><div class="desc">湖光山色，适合自驾</div></div>
+<div class="card"><span class="badge spot">景点</span><div class="name">江苏三台山国家森林公园</div><div class="desc">天然氧吧，春季赏花</div></div>
+</div>
+
+<div class="section">
+<h2>🏕️ 露营充电</h2>
+<div class="card"><span class="badge camp">露营</span><div class="name">骆马湖罗曼园房车营地</div><div class="desc">✅ 有充电桩 · 15元/晚 · 水电自由</div></div>
+</div>
+</div>
+
+<script>
+var map = L.map('map').setView([33.99, 118.28], 11);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+}).addTo(map);
+
+var spots = [
+    {name: '黄狗猪头肉', lat: 33.954214, lng: 118.308391, type: 'food'},
+    {name: '乾隆贡酥', lat: 34.042234, lng: 118.109709, type: 'food'},
+    {name: '项王故里', lat: 33.936778, lng: 118.30161, type: 'spot'},
+    {name: '骆马湖', lat: 34.049296, lng: 118.281169, type: 'spot'},
+    {name: '三台山', lat: 34.033192, lng: 118.321972, type: 'spot'},
+    {name: '骆马湖房车营地', lat: 34.027206, lng: 118.266454, type: 'camp'},
+];
+
+var colors = { food: '#ff3b30', spot: '#007aff', camp: '#ff9500' };
+spots.forEach(function(s) {
+    L.marker([s.lat, s.lng], {
+        icon: L.divIcon({className: 'marker', html: '📍', iconSize: [24,24]})
+    }).bindPopup('<b>'+s.name+'</b>').addTo(map);
+});
+</script>
+</body>
+</html>
